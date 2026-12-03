@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Makan Where? A Singapore food spot picker</title>
+  <meta name="description" content="Can’t decide where to eat? Spin the table and pick a real food spot near you in Singapore.">
+  <meta name="theme-color" content="#0B6254">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Makan">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Figtree:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app" data-view="pick">
+    <header class="top">
+      <h1 class="wordmark">Makan Where?</h1>
+      <button type="button" id="where" class="where" aria-haspopup="dialog">
+        <span id="where-pin"></span><span id="where-label" class="where-label">All of Singapore</span><span id="where-chevron"></span>
+      </button>
+    </header>
+    <div id="filterbar" class="filterbar" aria-label="Quick filters"></div>
+
+    <main>
+      <section id="view-pick" class="view" aria-label="Pick a place">
+        <div id="looking" class="segmented" role="group" aria-label="What are you after?"></div>
+        <div class="table-wrap"><div id="table" class="table-slot"></div></div>
+        <div class="ticker" aria-live="polite">
+          <p id="ticker-name" class="ticker-name">Setting the table…</p>
+          <p id="ticker-meta" class="ticker-meta"></p>
+        </div>
+        <div class="pick-foot">
+          <span id="count"></span>
+          <button type="button" id="redeal" class="redeal" hidden></button>
+        </div>
+        <div id="pick-help" class="pick-help"></div>
+      </section>
+
+      <section id="view-browse" class="view" aria-label="Browse places" hidden>
+        <div class="search-bar">
+          <label class="search"><span id="search-icon"></span>
+            <input id="q" type="search" placeholder="Name, street, cuisine or MRT" autocomplete="off" enterkeyhint="search" aria-label="Search places">
+          </label>
+        </div>
+        <div id="cats" class="cats" aria-label="Cuisines"></div>
+        <div class="list-head">
+          <p id="total" role="status"></p>
+          <div id="sort" class="segmented light small" role="group" aria-label="Sort by">
+            <button type="button" data-sort="near">Nearest</button><button type="button" data-sort="az">A to Z</button>
+          </div>
+        </div>
+        <div id="browse-note"></div>
+        <ul id="list" class="list"></ul>
+        <div id="sentinel"></div>
+      </section>
+
+      <section id="view-map" class="view" aria-label="Map" hidden></section>
+      <section id="view-saved" class="view" aria-label="Saved places" hidden></section>
+    </main>
+
+    <nav class="tabs" aria-label="Sections"></nav>
+  </div>
+
+  <div id="sheet-root"></div>
+  <div id="toast" role="status"></div>
+  <noscript>This app needs JavaScript.</noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
