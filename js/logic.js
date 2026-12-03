@@ -33,6 +33,11 @@ export function initials(name) {
   return [first, second].map((w) => [...w][0] ?? '').join('').toUpperCase();
 }
 
+// An iPhone Home Screen app that draws under the status bar, yet stops about that
+// far short of the bottom of the screen.
+export const shortScreen = ({ standalone, screen, page, width, top }) =>
+  standalone && page > width && top > 0 && screen - page >= top * 0.75;
+
 export const TYPES = [
   { id: 'hawker', label: 'Hawker centre' },
   { id: 'foodcourt', label: 'Food court' },

@@ -3,7 +3,7 @@ import { loadData } from './data.js';
 import { HOST } from './host.js';
 import {
   CATEGORIES, CATEGORY, LOOKING, emptyFilters, filterCount, sgClock, matches, pickable, deal, describe,
-  formatDistance, spotDistance, formatDate, normalise,
+  formatDistance, spotDistance, formatDate, normalise, shortScreen,
 } from './logic.js';
 import { createMapView } from './map.js';
 import { memory, save, remember, skip, unskip, skippedToday } from './store.js';
@@ -229,6 +229,7 @@ function more() {
 
 function renderSaved() {
   const c = context();
+  const seen = fitScreen();
   const find = (ids) => ids.map((id) => data.byId.get(id)).filter(Boolean);
   const list = (spots) => `<ul class="list">${spots.map((s) => spotRow(s, c)).join('')}</ul>`;
   const favourites = find(memory.favourites);
@@ -251,7 +252,30 @@ function renderSaved() {
       ${credits.length ? `<p>Logos under Creative Commons, trimmed and resized, shared under the same licence: ${credits.join('; ')}.</p>` : ''}
       <p>There are no star ratings or prices, because no open source has them. Many places have no opening hours or dietary tags, and some may have closed since they were mapped.</p>
       <p>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, ODbL. Hawker, station and neighbourhood data from <a href="https://data.gov.sg/open-data-licence" target="_blank" rel="noopener">data.gov.sg</a> (NEA, LTA, URA) under the Singapore Open Data Licence.</p>
+      <p>Screen check: ${seen.screen} tall, page ${seen.page}, edges ${seen.top} and ${seen.bottom}, ${seen.standalone ? 'Home Screen app' : 'browser'}${seen.short ? ', short' : ''}.</p>
     </section>`;
+}
+
+// ---------------------------------------------------------------- the screen
+
+// Marks the page when iOS has drawn it short, and reports what was measured.
+function fitScreen() {
+  const probe = document.createElement('div');
+  probe.style.cssText = 'position:fixed;visibility:hidden;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)';
+  document.body.append(probe);
+  const edges = getComputedStyle(probe);
+  const seen = {
+    standalone: navigator.standalone === true || matchMedia('(display-mode: standalone)').matches,
+    screen: screen.height,
+    page: innerHeight,
+    width: innerWidth,
+    top: parseFloat(edges.paddingTop) || 0,
+    bottom: parseFloat(edges.paddingBottom) || 0,
+  };
+  probe.remove();
+  seen.short = shortScreen(seen);
+  document.documentElement.classList.toggle('short-screen', seen.short);
+  return seen;
 }
 
 // ---------------------------------------------------------------- views
@@ -384,6 +408,8 @@ function wire() {
 }
 
 async function boot() {
+  fitScreen();
+  addEventListener('resize', fitScreen);
   try {
     data = await loadData();
   } catch (error) {

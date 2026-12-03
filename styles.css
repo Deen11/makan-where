@@ -212,6 +212,13 @@ main { position: relative; flex: 1; min-height: 0; }
   font-weight: 700;
 }
 .tabs .icon { width: 24px; height: 24px; }
+/* Where an iPhone Home Screen app stops short, iOS paints the rest of the screen
+   in the page colour. Give that the colour of whatever sits at the bottom, so the
+   bar reaches the edge. The home indicator is down there too, so no room for it. */
+:root.short-screen { --safe-bottom: 0px; }
+.short-screen body { background: var(--card); }
+.short-screen body:has(.sheet-layer) { background: var(--marble); }
+.short-screen .tabs button { padding-bottom: 0; }
 .tabs [aria-current] { color: var(--accent); }
 .tabs [aria-current] .icon { stroke-width: 2.5; }
 
