@@ -61,7 +61,7 @@ export function createMapView(root, app, { onOpen, onPickHere, onLocate }) {
     map.addLayer({
       id: 'clusters', type: 'circle', source: 'spots', filter: ['has', 'point_count'],
       paint: {
-        'circle-color': '#0B6254', 'circle-stroke-color': '#FFC53A', 'circle-stroke-width': 2.5,
+        'circle-color': '#C2185B', 'circle-stroke-color': '#FF9BD0', 'circle-stroke-width': 2.5,
         'circle-radius': ['step', ['get', 'point_count'], 16, 25, 20, 150, 25, 800, 31],
       },
     });
